@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- <script src="https://cdn.tailwindcss.com"></script> -->
@@ -23,9 +22,8 @@
         <div class="headerLinks">
           <a href="index.html">Home</a>
           <a href="shop.html">Our Shop</a>
-          <a href="productDetails.html">Product Details</a>
           <a href="mailto:your-amahmoudamahmoud7@gma=استفسار من موقع LUGX">Contact Us</a>
-          <a href="contactUs.html" class="sign-in-btn">SIGN IN </a>
+          <a href="contactUs.html" style="background-color: red; color: white;">SIGN IN</a>
         </div>
       </div>
     </div>
@@ -36,7 +34,7 @@
         <!-- LEFT SIDE -->
         <div class="leftSide">
           <p class="welcome">Welcome to LUGX</p>
-          <h1 class="slogan">best gaming site ever!</h1>
+          <h1 id="typingTitle"></h1>
           <p class="description">
             LUGX Gaming is free Bootstrap 5 HTML CSS website template for your
             gaming websites. You can download and use this layout for commercial
@@ -257,5 +255,70 @@
       </div>
     </div>
     <script src="script.js"></script>
+    <button id="scrollToTopBtn" class="scroll-top-btn">⬆️</button>
+    <style>
+      /* تصميم زر الصعود للأعلى */
+.scroll-top-btn {
+    display: none; /* الزر مخفي في البداية */
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+    font-size: 20px;
+    border: none;
+    outline: none;
+    background-color: #f35525; /* نفس لون الزر الأحمر في قالبك */
+    color: white;
+    cursor: pointer;
+    padding: 15px 18px;
+    border-radius: 50%; /* لجعل الزر دائري */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3); /* ظل خفيف احترافي */
+    transition: background-color 0.3s ease;
+}
+
+/* لون الزر عند تمرير الماوس عليه */
+.scroll-top-btn:hover {
+    background-color: #333; /* يتحول للون غامق */
+}
+    </style>
+    <script>
+    // تحديد الزر من خلال الـ ID
+    let myButton = document.getElementById("scrollToTopBtn");
+
+    // إظهار الزر فقط عندما ينزل المستخدم للأسفل بمقدار 100 بكسل
+    window.onscroll = function() {
+        if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+            myButton.style.display = "block";
+        } else {
+            myButton.style.display = "none";
+        }
+    };
+
+    // عند الضغط على الزر، يصعد للأعلى بحركة سلسة
+    myButton.addEventListener("click", function() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth" /* هذه الخاصية تجعل الصعود ناعماً واحترافياً */
+        });
+    });
+</script>
+<script>
+    // النص الذي نريد كتابته
+    const textToType = "Welcome to My Website";
+    const speed = 100; // سرعة الكتابة (بالميلي ثانية)
+    let i = 0;
+
+    // دالة الكتابة المتحركة
+    function typeWriter() {
+        if (i < textToType.length) {
+            typingTitle.innerHTML += textToType.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+        }
+    }
+
+    // تشغيل التأثير بمجرد تحميل الصفحة
+    window.addEventListener('load', typeWriter);
+</script>
   </body>
 </html>
