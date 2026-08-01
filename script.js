@@ -1,1 +1,0 @@
-const typingTitle = document.getElementById("typingTitle");
